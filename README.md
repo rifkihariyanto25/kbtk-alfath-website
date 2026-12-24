@@ -1,31 +1,31 @@
-# Situs Web KB-TK Al Fath Semarang
+# KB-TK Al Fath Semarang Website
 
-Situs web profil sekolah KB-TK Islam Al Fath Semarang dengan panel admin untuk mengelola berita dan galeri.
+A school profile website for KB-TK Islam Al Fath Semarang, a playgroup and kindergarten, with an admin panel for managing news and the gallery.
 
-## Fitur
+## Features
 
-- Beranda dengan tiga berita terbaru
-- Halaman KB, TK, galeri, dan kontak
-- Daftar dan detail berita
-- Panel admin untuk berita dan galeri
+- Home page with the three latest news items
+- Playgroup (KB), kindergarten (TK), gallery, and contact pages
+- News list and details
+- Admin panel for news and the gallery
 
-## Teknologi
+## Tech Stack
 
 - PHP
 - MySQL
-- Tailwind CSS melalui CDN
+- Tailwind CSS through a CDN
 - AOS (Animate On Scroll)
 
-## Cara Menjalankan
+## Getting Started
 
-Prasyarat: PHP dan MySQL, misalnya melalui XAMPP.
+Prerequisites: PHP and MySQL, for example through XAMPP.
 
-1. Letakkan repositori di dalam folder `htdocs`.
-2. Impor `admin/database.sql` melalui phpMyAdmin. Berkas ini membuat basis data `kbtk_alfath`. Koneksi diatur pada `admin/config.php`.
-3. Jalankan Apache dan MySQL.
-4. Buka `http://localhost/kbtkalfathsemarang/` melalui peramban.
+1. Place the repository inside the `htdocs` folder.
+2. Import `admin/database.sql` through phpMyAdmin. This file creates the `kbtk_alfath` database. The connection is configured in `admin/config.php`.
+3. Start Apache and MySQL.
+4. Open `http://localhost/kbtkalfathsemarang/` in a browser.
 
-## Catatan
+## Notes
 
-- Ganti akun admin bawaan pada `admin/database.sql` sebelum situs dipublikasikan.
-- Versi statis tersedia di [kbtkalfathsemarangv2](https://github.com/rifkihariyanto25/kbtkalfathsemarangv2).
+- Change the default admin account in `admin/database.sql` before publishing the site.
+- A static version is available in [kbtkalfathsemarangv2](https://github.com/rifkihariyanto25/kbtkalfathsemarangv2).
