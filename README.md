@@ -29,3 +29,7 @@ Prerequisites: PHP and MySQL, for example through XAMPP.
 
 - Change the default admin account in `admin/database.sql` before publishing the site.
 - A static version is available in [kbtk-alfath-website-v2](https://github.com/rifkihariyanto25/kbtk-alfath-website-v2).
+
+## License
+
+Copyright (c) 2025 RAFFZ Project. All rights reserved. See [LICENSE](LICENSE). Contact: [Rifki Aditya Hariyanto](https://github.com/rifkihariyanto25).
