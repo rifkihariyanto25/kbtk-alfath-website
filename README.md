@@ -23,9 +23,9 @@ Prerequisites: PHP and MySQL, for example through XAMPP.
 1. Place the repository inside the `htdocs` folder.
 2. Import `admin/database.sql` through phpMyAdmin. This file creates the `kbtk_alfath` database. The connection is configured in `admin/config.php`.
 3. Start Apache and MySQL.
-4. Open `http://localhost/kbtkalfathsemarang/` in a browser.
+4. Open `http://localhost/kbtk-alfath-website/` in a browser.
 
 ## Notes
 
 - Change the default admin account in `admin/database.sql` before publishing the site.
-- A static version is available in [kbtkalfathsemarangv2](https://github.com/rifkihariyanto25/kbtkalfathsemarangv2).
+- A static version is available in [kbtk-alfath-website-v2](https://github.com/rifkihariyanto25/kbtk-alfath-website-v2).
