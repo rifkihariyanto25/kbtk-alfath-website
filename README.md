@@ -28,7 +28,8 @@ Prerequisites: PHP and MySQL, for example through XAMPP.
 ## Notes
 
 - On a database created from an earlier `database.sql`, run `ALTER TABLE berita ADD COLUMN excerpt VARCHAR(255) NULL AFTER konten;` in phpMyAdmin. Without this column, saving news fails.
-- Change the default admin account in `admin/database.sql` before publishing the site.
+- The default login is `admin` with password `admin123`. Change it before publishing the site: `php admin/set_password.php admin`.
+- If your database was created from an earlier `database.sql`, the old password hash no longer works. Run the command above to set a new password.
 - A static version is available in [kbtk-alfath-website-v2](https://github.com/rifkihariyanto25/kbtk-alfath-website-v2).
 
 ## License

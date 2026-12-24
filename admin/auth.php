@@ -5,31 +5,24 @@ require_once 'config.php';
 // Fungsi untuk login
 function login($username, $password) {
     global $conn;
-    
-    // Mencegah SQL injection
-    $username = $conn->real_escape_string($username);
-    
-    // Query untuk mencari user
-    $query = "SELECT * FROM admin WHERE username = '$username'";
-    $result = $conn->query($query);
-    
-    if ($result->num_rows == 1) {
-        $user = $result->fetch_assoc();
-        
-        // Verifikasi password (dalam contoh ini password disimpan dengan hash)
-        // Untuk sementara kita gunakan password plaintext untuk demo
-        if ($password === 'admin123') { // Dalam produksi gunakan password_verify()
-            // Set session
-            $_SESSION['admin_id'] = $user['id'];
-            $_SESSION['admin_username'] = $user['username'];
-            $_SESSION['admin_nama'] = $user['nama'];
-            $_SESSION['is_logged_in'] = true;
-            
-            return true;
-        }
+
+    $stmt = $conn->prepare("SELECT id, username, password, nama FROM admin WHERE username = ?");
+    $stmt->bind_param("s", $username);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
+
+    // Password dicocokkan dengan hash yang tersimpan di database
+    if (!$user || !password_verify($password, $user['password'])) {
+        return false;
     }
-    
-    return false;
+
+    session_regenerate_id(true);
+    $_SESSION['admin_id'] = $user['id'];
+    $_SESSION['admin_username'] = $user['username'];
+    $_SESSION['admin_nama'] = $user['nama'];
+    $_SESSION['is_logged_in'] = true;
+
+    return true;
 }
 
 // Fungsi untuk cek apakah user sudah login

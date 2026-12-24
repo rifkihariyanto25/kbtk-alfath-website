@@ -38,4 +38,4 @@ CREATE TABLE IF NOT EXISTS admin (
 );
 
 -- Menambahkan admin default (username: admin, password: admin123)
-INSERT INTO admin (username, password, nama) VALUES ('admin', '$2y$10$8tPjdlv.K4A/zKN3Tpl9/.4XNPqGXCZ3lAcqBGxj5MJK.9.7e8WLG', 'Administrator');
+INSERT INTO admin (username, password, nama) VALUES ('admin', '$2y$10$WMbyqmeTYR4j8ejPb0IE5.sYI9DAqTiw8OQhx1Go8XgytcF1NT046', 'Administrator');
