@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS berita (
     id INT AUTO_INCREMENT PRIMARY KEY,
     judul VARCHAR(255) NOT NULL,
     konten TEXT NOT NULL,
+    excerpt VARCHAR(255) NULL,
     thumbnail VARCHAR(255) NOT NULL,
     kategori ENUM('pengumuman', 'kegiatan', 'prestasi') NOT NULL,
     tanggal DATE NOT NULL,

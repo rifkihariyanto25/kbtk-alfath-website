@@ -46,6 +46,12 @@ if ($result->num_rows === 0) {
 // Ambil data berita
 $berita = $result->fetch_assoc();
 
+// Tautan untuk tombol bagikan
+$https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+$url_halaman = ($https ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . $_SERVER['SCRIPT_NAME'] . '?id=' . $id;
+$share_url = rawurlencode($url_halaman);
+$share_judul = rawurlencode($berita['judul']);
+
 // Query untuk mengambil berita terkait (berita lain dengan kategori yang sama)
 $query_terkait = "SELECT id, judul, thumbnail, tanggal FROM berita WHERE kategori = ? AND id != ? ORDER BY tanggal DESC LIMIT 3";
 $stmt_terkait = $conn->prepare($query_terkait);
@@ -156,7 +162,7 @@ while ($row = $result_terkait->fetch_assoc()) {
             <nav class="flex" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-1 md:space-x-3">
                     <li class="inline-flex items-center">
-                        <a href="../index.html" class="text-gray-700 hover:text-orange-500 text-sm">
+                        <a href="../index.php" class="text-gray-700 hover:text-orange-500 text-sm">
                             <i class="fas fa-home mr-1"></i> Beranda
                         </a>
                     </li>
@@ -191,7 +197,7 @@ while ($row = $result_terkait->fetch_assoc()) {
                 $image_path = '../uploads/berita/' . $berita['thumbnail'];
                 $image_path_check = dirname(__DIR__) . '/uploads/berita/' . $berita['thumbnail'];
                 $default_image = 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80';
-                $img_src = file_exists($image_path_check) ? $image_path : $default_image;
+                $img_src = is_file($image_path_check) ? $image_path : $default_image;
                 ?>
                 <img src="<?php echo $img_src; ?>"
                     alt="<?php echo htmlspecialchars($berita['judul']); ?>" class="w-full h-full object-cover">
@@ -240,13 +246,13 @@ while ($row = $result_terkait->fetch_assoc()) {
                 <div class="mt-10 pt-6 border-t border-gray-200">
                     <h4 class="text-lg font-semibold mb-4">Bagikan Berita Ini</h4>
                     <div class="flex space-x-3">
-                        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-300 ease-in-out">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo $share_url; ?>" target="_blank" rel="noopener" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition duration-300 ease-in-out">
                             <i class="fab fa-facebook-f mr-2"></i> Facebook
                         </a>
-                        <a href="#" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-md transition duration-300 ease-in-out">
+                        <a href="https://twitter.com/intent/tweet?url=<?php echo $share_url; ?>&amp;text=<?php echo $share_judul; ?>" target="_blank" rel="noopener" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-md transition duration-300 ease-in-out">
                             <i class="fab fa-twitter mr-2"></i> Twitter
                         </a>
-                        <a href="#" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition duration-300 ease-in-out">
+                        <a href="https://wa.me/?text=<?php echo $share_judul; ?>%20<?php echo $share_url; ?>" target="_blank" rel="noopener" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md transition duration-300 ease-in-out">
                             <i class="fab fa-whatsapp mr-2"></i> WhatsApp
                         </a>
                     </div>
@@ -266,7 +272,7 @@ while ($row = $result_terkait->fetch_assoc()) {
                         $image_path = '../uploads/berita/' . $terkait['thumbnail'];
                         $image_path_check = dirname(__DIR__) . '/uploads/berita/' . $terkait['thumbnail'];
                         $default_image = 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60';
-                        $img_src = file_exists($image_path_check) ? $image_path : $default_image;
+                        $img_src = is_file($image_path_check) ? $image_path : $default_image;
                         ?>
                         <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
                             <a href="berita-detail.php?id=<?php echo $terkait['id']; ?>" class="block">

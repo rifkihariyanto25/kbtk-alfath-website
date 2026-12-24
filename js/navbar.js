@@ -1,10 +1,12 @@
 // Navbar Component for TK-KB ISLAM AL FATH
 
+// Folder utama situs, dihitung dari lokasi file ini (js/navbar.js).
+const siteBaseURL = new URL("..", document.currentScript.src).pathname;
+
 function createNavbar() {
   // Create the navbar HTML structure
   // Detect if we're in the root directory or in a subdirectory
-  const isLocalhost8000 = window.location.port === '8000';
-  const baseURL = isLocalhost8000 ? '/' : '/kbtkalfathsemarang/';
+  const baseURL = siteBaseURL;
 
   const navbarHTML = `
     <header class="bg-white/80 backdrop-blur-lg sticky top-0 left-0 right-0 z-50 shadow-sm">
@@ -68,9 +70,7 @@ function createNavbar() {
 
     // Beranda
     if (
-      currentPath === "/kbtkalfathsemarang/" ||
-      currentPath === "/kbtkalfathsemarang" ||
-      currentPath === "/" ||
+      currentPath === baseURL ||
       currentPath.endsWith("index.php") ||
       currentPath.endsWith("index.html")
     ) {

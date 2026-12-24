@@ -27,6 +27,7 @@ Prerequisites: PHP and MySQL, for example through XAMPP.
 
 ## Notes
 
+- On a database created from an earlier `database.sql`, run `ALTER TABLE berita ADD COLUMN excerpt VARCHAR(255) NULL AFTER konten;` in phpMyAdmin. Without this column, saving news fails.
 - Change the default admin account in `admin/database.sql` before publishing the site.
 - A static version is available in [kbtk-alfath-website-v2](https://github.com/rifkihariyanto25/kbtk-alfath-website-v2).
 
