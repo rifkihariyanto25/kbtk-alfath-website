@@ -35,3 +35,4 @@ Prerequisites: PHP and MySQL, for example through XAMPP.
 ## License
 
 Copyright (c) 2025 RAFFZ Project. All rights reserved. See [LICENSE](LICENSE). Contact: [Rifki Aditya Hariyanto](https://github.com/rifkihariyanto25).
+
